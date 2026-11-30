@@ -18,16 +18,19 @@
 <meta property="og:site_name" content="FISICLUB Academia">
 <meta property="og:title" content="FISICLUB Academia | Treino sério em Toledo - PR">
 <meta property="og:description" content="Musculação, cross, funcional, ritmos, jump e área de lutas com tatame e sacos de pancada. Aberta até 23h. Aceita Wellhub a partir do plano Basic.">
-<meta property="og:image" content="https://viryanxy-source.github.io/fisiclub/assets/fotos/foto1.webp">
+<meta property="og:image" content="https://viryanxy-source.github.io/fisiclub/assets/fotos/og-fisiclub.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fachada da FISICLUB Academia em Toledo - PR">
 <meta property="og:url" content="https://viryanxy-source.github.io/fisiclub/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FISICLUB Academia | Toledo - PR">
 <meta name="twitter:description" content="Estrutura completa, área de lutas com tatame e abertura até 23h.">
-<meta name="twitter:image" content="https://viryanxy-source.github.io/fisiclub/assets/fotos/foto1.webp">
+<meta name="twitter:image" content="https://viryanxy-source.github.io/fisiclub/assets/fotos/og-fisiclub.jpg">
 
 <!-- Favicon: marca FISICLUB em amarelo sobre fundo escuro -->
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/fotos/logo-marca.webp">
+<link rel="apple-touch-icon" href="assets/fotos/apple-touch-icon.png">
 
 <!-- Tipografia -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,11 +219,9 @@
           <figcaption class="hero__media-tag">Toledo - PR · Jardim Paulista</figcaption>
         </figure>
         <div class="hero__badge hero__badge--rating">
-          <span class="hero__badge-score">4,22</span>
-          <span class="hero__badge-stars" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><use href="#i-star"></use></svg><svg viewBox="0 0 24 24"><use href="#i-star"></use></svg><svg viewBox="0 0 24 24"><use href="#i-star"></use></svg><svg viewBox="0 0 24 24"><use href="#i-star"></use></svg><svg viewBox="0 0 24 24"><use href="#i-star"></use></svg>
-          </span>
-          <span class="hero__badge-note">23 avaliações</span>
+          <span class="hero__badge-score" id="heroScore">4,22</span>
+          <span class="hero__badge-stars" id="heroStars"></span>
+          <span class="hero__badge-note" id="heroScoreNote">23 avaliações</span>
         </div>
         <div class="hero__badge hero__badge--hours">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg>
@@ -330,18 +331,23 @@
 
       <div class="rating reveal">
         <div class="rating__score">
-          <span class="rating__number">4,22</span>
-          <span class="rating__stars" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><use href="#i-star"></use></svg><svg viewBox="0 0 24 24"><use href="#i-star"></use></svg><svg viewBox="0 0 24 24"><use href="#i-star"></use></svg><svg viewBox="0 0 24 24"><use href="#i-star"></use></svg><svg viewBox="0 0 24 24"><use href="#i-star"></use></svg>
-          </span>
-          <span class="rating__count">23 avaliações · Google</span>
+          <div class="rating__top">
+            <span class="rating__number" id="ratingNumber">4,22</span>
+            <span class="rating__stars" id="ratingStars"></span>
+            <span class="rating__count" id="ratingCount">23 avaliações · Google</span>
+          </div>
+          <a class="btn btn--ghost btn--sm rating__google" id="btnAvaliacoesGoogle" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+            Ler as avaliações no Google
+          </a>
         </div>
         <p class="rating__quote">
           <svg class="rating__quote-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quote"></use></svg>
-          Uma academia de bairro que leva a sério estrutura, horário e atendimento.
+          Nota pública de quem já treina aqui — confira os comentários completos no Google.
         </p>
       </div>
 
+      <h3 class="cards-title reveal" id="avaliacoesCardsTitulo">E o que você encontra ao chegar</h3>
       <ul class="reviews" id="reviewsGrid"></ul>
 
       <div class="reviews-cta reveal">

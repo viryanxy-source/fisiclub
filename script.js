@@ -231,6 +231,12 @@
           '</span><span class="stat__label">' + esc(s.rotulo) + "</span></li>"
       )
       .join("");
+
+    /* Selo de nota: estrelas proporcionais à nota real */
+    const aval = DATA.avaliacoes;
+    $("#heroScore").textContent = aval.nota.toFixed(2).replace(".", ",");
+    $("#heroStars").innerHTML = estrelas(aval.nota);
+    $("#heroScoreNote").textContent = aval.total + " avaliações";
   }
 
   /* ===========================================================================
@@ -401,12 +407,18 @@
   /* ===========================================================================
      7. AVALIAÇÕES
      =========================================================================== */
+  /* Estrelas proporcionais à nota (ex.: 4,22 -> 4 cheias + 22% da quinta) */
   function estrelas(nota) {
-    let html = '<span class="review__stars">';
-    for (let i = 1; i <= 5; i++) {
-      html += icon("i-star", i <= nota ? "" : "is-empty");
-    }
-    return html + "</span>";
+    const pct = Math.max(0, Math.min(100, (nota / 5) * 100));
+    const linha = '<span class="stars__row">' + icon("i-star").repeat(5) + "</span>";
+    return (
+      '<span class="stars" role="img" aria-label="' +
+      esc(nota.toFixed(2).replace(".", ",")) +
+      ' de 5 estrelas">' +
+      '<span class="stars__base">' + linha + "</span>" +
+      '<span class="stars__fill" style="width:' + pct.toFixed(2) + '%">' + linha + "</span>" +
+      "</span>"
+    );
   }
 
   function renderAvaliacoes() {
@@ -415,18 +427,39 @@
     $("#avaliacoesTitulo").textContent = a.titulo;
     $("#avaliacoesSubtitulo").innerHTML = a.subtitulo;
 
-    $("#reviewsGrid").innerHTML = a.depoimentos
-      .map(
-        (d) =>
-          '<li class="review">' +
-          estrelas(d.nota) +
-          '<p class="review__text">"' + esc(d.texto) + '"</p>' +
-          '<div class="review__author">' +
-          '<span class="review__avatar">' + esc(d.autor.charAt(0)) + "</span>" +
-          "<div><div class=\"review__name\">" + esc(d.autor) + "</div>" +
-          '<div class="review__source">' + esc(a.origem) + "</div></div></div></li>"
-      )
-      .join("");
+    $("#ratingNumber").textContent = a.nota.toFixed(2).replace(".", ",");
+    $("#ratingCount").textContent = a.total + " avaliações · " + a.origem;
+    $("#ratingStars").innerHTML = estrelas(a.nota);
+    $("#btnAvaliacoesGoogle").href = a.linkGoogle;
+
+    const temDepoimentos = Boolean(a.depoimentos && a.depoimentos.length);
+
+    $("#avaliacoesCardsTitulo").textContent = temDepoimentos
+      ? a.cards.tituloComAvaliacios
+      : a.cards.titulo;
+
+    $("#reviewsGrid").innerHTML = temDepoimentos
+      ? a.depoimentos
+          .map(
+            (d) =>
+              '<li class="review">' +
+              '<div class="review__stars">' + estrelas(d.nota) + "</div>" +
+              '<p class="review__text">"' + esc(d.texto) + '"</p>' +
+              '<div class="review__author">' +
+              '<span class="review__avatar">' + esc(d.autor.charAt(0)) + "</span>" +
+              "<div><div class=\"review__name\">" + esc(d.autor) + "</div>" +
+              '<div class="review__source">' + esc(a.origem) + "</div></div></div></li>"
+          )
+          .join("")
+      : a.cards.itens
+          .map(
+            (item) =>
+              '<li class="review review--card">' +
+              '<span class="review__icon">' + icon(item.icone) + "</span>" +
+              '<h3 class="review__title">' + esc(item.titulo) + "</h3>" +
+              '<p class="review__text">' + esc(item.texto) + "</p></li>"
+          )
+          .join("");
 
     $("#reviewsCta").href = wa("avaliacoes");
   }

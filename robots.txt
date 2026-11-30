@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://viryanxy-source.github.io/fisiclub/sitemap.xml

@@ -32,7 +32,7 @@ const FISICLUB = {
     keywords:
       'academia Toledo PR, musculação Toledo, cross training Toledo, aula de funcional Toledo, artes marciais Toledo, FISICLUB, academia Wellhub Toledo, personal trainer Toledo',
     urlBase: 'https://viryanxy-source.github.io/fisiclub/',
-    imagemSocial: 'assets/fotos/foto1.webp',
+    imagemSocial: 'assets/fotos/og-fisiclub.jpg',
     idioma: 'pt-BR',
     fundacao: 2016,
   },
@@ -337,40 +337,60 @@ const FISICLUB = {
      11. AVALIACOES (PROVA SOCIAL)
      ------------------------------------------------------------------------ */
   avaliacoes: {
-    titulo: 'O que dizem os alunos',
+    titulo: '4,22 de nota em 23 avaliações',
     subtitulo:
-      'Nota média <strong>4,22</strong> em 23 avaliações de quem já treina na FISICLUB.',
+      'Média pública da FISICLUB no <strong>Google</strong> para a unidade do Jardim Paulista, em Toledo.',
     nota: 4.22,
     total: 23,
     origem: 'Google',
+    /* Abre a ficha da academia no Google (nota + avaliações) */
+    linkGoogle:
+      'https://www.google.com/maps/search/?api=1&query=FISICLUB+Academia+-+R.+dos+Pioneiros,+330+-+Jardim+Paulista,+Toledo+-+PR',
+
     /*
-      ATENCAO — CONTEUDO EM REVISÃO
-      A nota 4,22 e o total de 23 avaliações são dados verificados.
-      Os textos abaixo sao redacoes editoriais de apoio e devem ser
-      substituidos por trechos literais das avaliacoes reais do Google
-      antes de publicar. Basta trocar "texto", "autor" e "nota" de cada
-      item no array "depoimentos".
+      DEPOIMENTOS REAIS (opcional)
+      -------------------------------------------------------------------------
+      A nota 4,22 e o total de 23 avaliações são dados verificados. Os textos
+      de depoimento são de escolha da academia: o site NÃO publica falas
+      inventadas em nome de alunos.
+
+      Enquanto este array estiver VAZIO, a secao mostra os tres cards
+      "cards.itens" (fatos verificados da estrutura). Para publicar as falas
+      literais das avaliacoes do Google, cole os trechos reais aqui:
+
+        depoimentos: [
+          { texto: 'Trecho literal da avaliacao.', autor: 'Nome do aluno', nota: 5 },
+        ],
+
+      O script alterna automaticamente entre depoimentos e cards.
     */
-    depoimentos: [
-      {
-        texto:
-          'Estrutura completa e boa parte das modalidades. A área de lutas me ganhou, tem tatame e saco de pancada para trabalhar. E o horário até 23h salva para quem trabalha o dia todo.',
-        autor: 'Aluno FISICLUB',
-        nota: 5,
-      },
-      {
-        texto:
-          'Ambiente climatizado, estacionamento próprio e um lugar bem cuidado. O acompanhamento do personal faz muita diferença para quem está começando.',
-        autor: 'Aluna FISICLUB',
-        nota: 5,
-      },
-      {
-        texto:
-          'Uso Wellhub Basic e treino aqui em Toledo. Aulas de funcional e jump bem organizadas, e ainda tem a parte de lutas com tatame.',
-        autor: 'Aluno FISICLUB',
-        nota: 4,
-      },
-    ],
+    depoimentos: [],
+
+    /* Cards exibidos quando nao ha depoimentos literais publicados */
+    cards: {
+      titulo: 'E o que você encontra ao chegar',
+      tituloComAvaliacoes: 'O que dizem os alunos',
+      itens: [
+        {
+          icone: 'i-snow',
+          titulo: 'Estrutura climatizada',
+          texto:
+            'Ar-condicionado, armários para guarda-volumes e Wi-Fi em todo o espaço de treino.',
+        },
+        {
+          icone: 'i-mat',
+          titulo: 'Área de lutas completa',
+          texto:
+            'Tatame e sacos de pancada instalados no espaço, com estacionamento próprio no local.',
+        },
+        {
+          icone: 'i-personal',
+          titulo: 'Treino acompanhado',
+          texto:
+            'Acompanhamento de personal trainer e aulas coletivas de cross, funcional, ritmos, jump e abdominal.',
+        },
+      ],
+    },
   },
 
   /* ---------------------------------------------------------------------------

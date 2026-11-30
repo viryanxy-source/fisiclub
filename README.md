@@ -17,15 +17,19 @@ hosting estático (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
 ├── style.css           # Design system (tokens, componentes, responsividade)
 ├── script.js           # Renderização, menu, carrossel, animações, CTAs
 ├── dados.js            # ⚙️ TODO O CONTEÚDO — centralizado para white-label
+├── robots.txt          # Indexação + referência do sitemap
+├── sitemap.xml         # URL canônica do site
 ├── README.md
 └── assets/
     ├── favicon.svg
     └── fotos/
-        ├── foto1.webp      # Fachada da unidade
-        ├── foto2.webp      # Recepção / avaliação física
-        ├── foto3.webp      # Aula coletiva de funcional
-        ├── logo-marca.webp # Marca oficial (rodapé)
-        └── logo.webp       # Arquivo original da marca
+        ├── foto1.webp       # Fachada da unidade
+        ├── foto2.webp       # Recepção / avaliação física
+        ├── foto3.webp       # Aula coletiva de funcional
+        ├── logo-marca.webp  # Marca oficial (rodapé)
+        ├── logo.webp        # Arquivo original da marca
+        ├── og-fisiclub.jpg  # Imagem de compartilhamento (1200×630)
+        └── apple-touch-icon.png
 ```
 
 ---
@@ -93,7 +97,9 @@ Todas as cores estão em variáveis CSS no topo de `style.css`:
    unidade.
 5. **Horários e planos** — tabela de funcionamento (vira lista de cartões no
    mobile) + cards de consulta de planos (Mensal, Recorrente e Wellhub).
-6. **Avaliações** — nota **4,22** em 23 avaliações + depoimentos.
+6. **Avaliações** — nota **4,22** com estrelas proporcionais + 23 avaliações no
+   Google, link para a ficha do Google e cards com os fatos da estrutura
+   (ou depoimentos literais, quando cadastrados em `dados.js`).
 7. **FAQ** — acordeão com as dúvidas mais comuns (apenas uma aberta por vez).
 8. **Localização** — endereço completo, resumo de horários, rota no Google
    Maps e mapa embutido com fallback próprio.
@@ -126,6 +132,9 @@ Estas regras foram aplicadas para evitar promessas falsas na página:
   (tabela, FAQ, JSON-LD, card de localização e rodapé). O listing do
   parceiro Wellhub mostra `23:59`, mas o horário real de fechamento é 23:00 —
   **não reverter esse valor**.
+- **Cores dos CTAs.** O destaque é o amarelo `#FACC15` da marca, inclusive nos
+  botões de WhatsApp (o glifo do WhatsApp permanece verde). O botão flutuante
+  continua verde, para identificação imediata da plataforma.
 
 ### Dados verificados
 
@@ -139,24 +148,32 @@ Estas regras foram aplicadas para evitar promessas falsas na página:
 
 ---
 
-## 📝 Pendência de conteúdo
+## 📝 Avaliações: como publicar os depoimentos reais
 
-A nota **4,22** e o total de **23 avaliações** são dados verificados. Já os
-**textos dos depoimentos** são redações editoriais de apoio e devem ser
-substituídos por trechos literais das avaliações reais do Google antes da
-publicação definitiva.
+A nota **4,22** e o total de **23 avaliações** são dados verificados (perfil do
+parceiro Wellhub, que espelha o Google). **O site não publica falas inventadas em
+nome de alunos.** Enquanto o array `avaliacoes.depoimentos` estiver vazio, a seção
+mostra:
 
-Para trocar, edite apenas o array `avaliacoes.depoimentos` em `dados.js`:
+- a nota **4,22** com estrelas proporcionais (4 cheias + 22% da quinta);
+- o total de avaliações e a origem (Google);
+- um botão **“Ler as avaliações no Google”** que abre a ficha da academia;
+- três cards com **fatos verificados** da estrutura (climatização, área de lutas,
+  acompanhamento com personal).
+
+Para publicar os trechos literais das avaliações, cole-os em `dados.js`:
 
 ```js
-depoimentos: [
-  {
-    texto: 'Trecho literal da avaliação.',
-    autor: 'Nome do aluno',
-    nota: 5,
-  },
-]
+avaliacoes: {
+  // ...
+  depoimentos: [
+    { texto: 'Trecho literal da avaliação.', autor: 'Nome do aluno', nota: 5 },
+  ],
+}
 ```
+
+Com o array preenchido, o site troca automaticamente os cards pelos depoimentos
+literais (título da seção muda para “O que dizem os alunos”).
 
 ---
 

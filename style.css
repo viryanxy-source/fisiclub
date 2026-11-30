@@ -334,14 +334,19 @@ p {
   background: var(--yellow-2);
 }
 
+/* CTA de WhatsApp: fundo amarelo (cor de destaque da marca) + glifo verde */
 .btn--wa {
-  background: var(--green);
-  color: #062d16;
+  background: var(--yellow);
+  color: #0d0d0d;
+}
+
+.btn--wa svg {
+  color: var(--green-dark);
 }
 
 .btn--wa:hover {
-  background: #31e074;
-  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.25);
+  background: var(--yellow-2);
+  box-shadow: var(--shadow-yellow);
 }
 
 .btn--ghost {
@@ -762,9 +767,44 @@ p {
   color: var(--yellow);
 }
 
-.hero__badge-stars svg {
+.hero__badge-stars .stars__row {
+  gap: 2px;
+}
+
+.hero__badge-stars .stars__row svg {
   width: 14px;
   height: 14px;
+}
+
+/* Estrelas proporcionais à nota (camada base vazia + camada preenchida) */
+.stars {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.stars__row {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.stars__row svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.stars__base {
+  color: var(--line-strong);
+}
+
+.stars__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: var(--yellow);
+  white-space: nowrap;
 }
 
 .hero__badge-note {
@@ -1395,6 +1435,13 @@ p {
 
 .rating__score {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.rating__top {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
@@ -1413,9 +1460,27 @@ p {
   color: var(--yellow);
 }
 
-.rating__stars svg {
+.rating__stars .stars__row svg {
   width: 20px;
   height: 20px;
+}
+
+.rating__google {
+  margin-top: 2px;
+}
+
+.rating__google svg {
+  color: var(--yellow);
+}
+
+.cards-title {
+  margin: 34px 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 4.5vw, 1.7rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text);
 }
 
 .rating__count {
@@ -1454,6 +1519,39 @@ p {
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
+}
+
+/* Card de "o que você encontra ao chegar" (fatos verificados da estrutura) */
+.review--card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-color: rgba(250, 204, 21, 0.18);
+  background: linear-gradient(180deg, rgba(250, 204, 21, 0.06), rgba(26, 26, 26, 0.92));
+}
+
+.review__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--yellow-dim);
+  color: var(--yellow);
+}
+
+.review__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.review__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text);
 }
 
 .review__stars {
@@ -2234,11 +2332,28 @@ p {
     right: 26px;
     bottom: 26px;
     height: 60px;
-    padding: 0 22px 0 18px;
+    padding: 0 18px;
   }
 
+  /* No desktop o rótulo só aparece no hover/foco, para não cobrir o conteúdo */
   .whatsapp-float__label {
     display: inline;
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition: max-width 0.3s var(--ease), opacity 0.2s var(--ease);
+  }
+
+  .whatsapp-float:hover,
+  .whatsapp-float:focus-visible {
+    padding-right: 22px;
+  }
+
+  .whatsapp-float:hover .whatsapp-float__label,
+  .whatsapp-float:focus-visible .whatsapp-float__label {
+    max-width: 190px;
+    opacity: 1;
   }
 
   .whatsapp-float__icon {
