@@ -601,7 +601,9 @@ p {
 .hero__title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.4rem, 9.2vw, 5rem);
+  /* Dimensionado para caber na coluna do hero sem quebrar as frases
+     (a linha mais longa é "Estrutura completa."). */
+  font-size: clamp(2.4rem, 5.2vw, 4rem);
   line-height: 0.98;
   letter-spacing: 0.005em;
   text-transform: uppercase;
