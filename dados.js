@@ -28,7 +28,7 @@ const FISICLUB = {
     uf: 'PR',
     tagline: 'Treino sério em Toledo - PR',
     descricao:
-      'FISICLUB Academia em Toledo - PR: musculação, cross, funcional, ritmos, jump, abdominal e área de lutas com tatame e sacos de pancada. Aberta até 23h59, com ar-condicionado, estacionamento próprio e acompanhamento de personal trainer.',
+      'FISICLUB Academia em Toledo - PR: musculação, cross, funcional, ritmos, jump, abdominal e área de lutas com tatame e sacos de pancada. Aberta até 23h, com ar-condicionado, estacionamento próprio e acompanhamento de personal trainer.',
     keywords:
       'academia Toledo PR, musculação Toledo, cross training Toledo, aula de funcional Toledo, artes marciais Toledo, FISICLUB, academia Wellhub Toledo, personal trainer Toledo',
     urlBase: 'https://viryanxy-source.github.io/fisiclub/',
@@ -107,7 +107,7 @@ const FISICLUB = {
      ------------------------------------------------------------------------ */
   hero: {
     selo: 'Toledo - PR · Jardim Paulista',
-    titulo: 'Treino sério.<br>Estrutura completa.<br><em>Aberto até 23h59.</em>',
+    titulo: 'Treino sério.<br>Estrutura completa.<br><em>Aberto até 23h.</em>',
     subtitulo:
       'Musculação, cross, funcional, ritmos, jump e abdominal — mais uma área de lutas completa com <strong>tatame e sacos de pancada</strong>. Ambiente climatizado, estacionamento próprio e acompanhamento de personal trainer.',
     ctaPrincipal: {
@@ -129,7 +129,7 @@ const FISICLUB = {
     stats: [
       { valor: '4,22', rotulo: 'Nota média', sufixo: '/5' },
       { valor: '23', rotulo: 'Avaliações' },
-      { valor: '23:59', rotulo: 'Aberto até' },
+      { valor: '23:00', rotulo: 'Aberto até' },
       { valor: '4', rotulo: 'Modalidades' },
     ],
   },
@@ -281,21 +281,21 @@ const FISICLUB = {
   horarios: {
     titulo: 'Horários de funcionamento',
     subtitulo:
-      'Aberto nos dois períodos do dia, com <strong>horário estendido até 23h59</strong> para quem treina depois do trabalho.',
+      'Aberto nos dois períodos do dia, com <strong>horário estendido até 23h</strong> para quem treina depois do trabalho.',
     linhas: [
-      { dia: 'Segunda-feira', faixas: ['06:00 – 11:00', '14:00 – 23:59'] },
-      { dia: 'Terça-feira', faixas: ['06:00 – 11:00', '14:00 – 23:59'] },
-      { dia: 'Quarta-feira', faixas: ['06:00 – 11:00', '14:00 – 23:59'] },
-      { dia: 'Quinta-feira', faixas: ['06:00 – 11:00', '14:00 – 23:59'] },
-      { dia: 'Sexta-feira', faixas: ['06:00 – 11:00', '14:00 – 23:59'] },
+      { dia: 'Segunda-feira', faixas: ['06:00 – 11:00', '14:00 – 23:00'] },
+      { dia: 'Terça-feira', faixas: ['06:00 – 11:00', '14:00 – 23:00'] },
+      { dia: 'Quarta-feira', faixas: ['06:00 – 11:00', '14:00 – 23:00'] },
+      { dia: 'Quinta-feira', faixas: ['06:00 – 11:00', '14:00 – 23:00'] },
+      { dia: 'Sexta-feira', faixas: ['06:00 – 11:00', '14:00 – 23:00'] },
       { dia: 'Sábado', faixas: ['14:00 – 17:00'] },
       { dia: 'Domingo', faixas: [], fechado: true },
     ],
     observacao:
       'Horários podem sofrer alterações em feriados e datas especiais. Confirme pelo WhatsApp antes de vir.',
     destaques: [
-      { icone: 'i-clock', titulo: 'Dois períodos', texto: '06:00 às 11:00 e 14:00 às 23:59' },
-      { icone: 'i-moon', titulo: 'Até meia-noite', texto: 'Treino possível até 23h59' },
+      { icone: 'i-clock', titulo: 'Dois períodos', texto: '06:00 às 11:00 e 14:00 às 23:00' },
+      { icone: 'i-moon', titulo: 'Horário estendido', texto: 'Treino possível até as 23h' },
       { icone: 'i-calendar', titulo: 'Sábado à tarde', texto: '14:00 às 17:00' },
     ],
   },
@@ -354,7 +354,7 @@ const FISICLUB = {
     depoimentos: [
       {
         texto:
-          'Estrutura completa e boa parte das modalidades. A área de lutas me ganhou, tem tatame e saco de pancada para trabalhar. E o horário até 23h59 salva para quem trabalha o dia todo.',
+          'Estrutura completa e boa parte das modalidades. A área de lutas me ganhou, tem tatame e saco de pancada para trabalhar. E o horário até 23h salva para quem trabalha o dia todo.',
         autor: 'Aluno FISICLUB',
         nota: 5,
       },
@@ -388,7 +388,7 @@ const FISICLUB = {
       {
         pergunta: 'Em quais horários a academia funciona?',
         resposta:
-          'De segunda a sexta, das <strong>06:00 às 11:00</strong> e das <strong>14:00 às 23:59</strong>. No sábado, das 14:00 às 17:00. Domingo, fechada.',
+          'De segunda a sexta, das <strong>06:00 às 11:00</strong> e das <strong>14:00 às 23:00</strong>. No sábado, das 14:00 às 17:00. Domingo, fechada.',
       },
       {
         pergunta: 'Quais modalidades estão disponíveis?',

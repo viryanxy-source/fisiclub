@@ -84,7 +84,7 @@ Todas as cores estão em variáveis CSS no topo de `style.css`:
 1. **Header fixo** — logo estilizado `FISICLUB ACADEMIA`, links rápidos
    (Modalidades, Estrutura, Horários, Localização) e botão **Matricule-se**.
 2. **Hero** — headline de impacto, CTA para o WhatsApp, selo de aceitação
-   **Wellhub** e barra de estatísticas (nota 4,22 · 23 avaliações · 23:59 ·
+   **Wellhub** e barra de estatísticas (nota 4,22 · 23 avaliações · 23:00 ·
    4 modalidades).
 3. **Modalidades** — cards vindos do `dados.js`; **carrossel horizontal com
    scroll-snap no mobile**, grade de 2 colunas no tablet e cards completos no
@@ -119,9 +119,13 @@ Estas regras foram aplicadas para evitar promessas falsas na página:
   sem prometer uso ativo do elevador.
 - **Wellhub.** Destaque em três pontos: selo no hero, item na grade de
   estrutura e card de plano, todos informando **a partir do plano Basic**.
-- **Horários.** Segunda a sexta `06:00–11:00` e `14:00–23:59`; sábado
-  `14:00–17:00`; domingo fechado. O horário estendido até 23h59 é tratado
+- **Horários.** Segunda a sexta `06:00–11:00` e `14:00–23:00`; sábado
+  `14:00–17:00`; domingo fechado. O horário estendido até 23h é tratado
   como diferencial (badge no hero, card de destaque e texto do FAQ).
+- **Fechamento às 23:00.** O site exibe `14:00 – 23:00` em todos os pontos
+  (tabela, FAQ, JSON-LD, card de localização e rodapé). O listing do
+  parceiro Wellhub mostra `23:59`, mas o horário real de fechamento é 23:00 —
+  **não reverter esse valor**.
 
 ### Dados verificados
 
@@ -129,7 +133,7 @@ Estas regras foram aplicadas para evitar promessas falsas na página:
 | --- | --- | --- |
 | Endereço | R. dos Pioneiros, 330 – Jardim Paulista, Toledo – PR, 85910-080 | Perfil do parceiro Wellhub |
 | Telefone / WhatsApp | (45) 99831-7595 | Diretórios locais de Toledo-PR |
-| Horários | Segunda a sexta 06:00–11:00 e 14:00–23:59 · Sábado 14:00–17:00 · Domingo fechado | Perfil do parceiro Wellhub |
+| Horários | Segunda a sexta 06:00–11:00 e 14:00–**23:00** · Sábado 14:00–17:00 · Domingo fechado | Informado pelo proprietário (o listing do parceiro Wellhub exibe 23:59) |
 | Nota | 4,22 em 23 avaliações | Perfil do parceiro Wellhub (dados do Google) |
 | Wellhub | A partir do plano Basic | Perfil do parceiro Wellhub |
 

@@ -117,7 +117,7 @@
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
           opens: "14:00",
-          closes: "23:59",
+          closes: "23:00",
         },
         {
           "@type": "OpeningHoursSpecification",
@@ -370,7 +370,7 @@
 
     /* Plano resumido para o card de localização */
     $("#locationHours").innerHTML = [
-      { d: "Segunda a sexta", h: "06:00 – 11:00 e 14:00 – 23:59" },
+      { d: "Segunda a sexta", h: "06:00 – 11:00 e 14:00 – 23:00" },
       { d: "Sábado", h: "14:00 – 17:00" },
       { d: "Domingo", h: "Fechado" },
     ]
@@ -512,7 +512,7 @@
       esc(c.endereco.cidade) + " - " + esc(c.endereco.uf) + "<br>CEP " + esc(c.endereco.cep);
 
     $("#rodapeHorario").textContent =
-      "Seg a sex: 06:00 – 11:00 e 14:00 – 23:59 · Sáb: 14:00 – 17:00 · Dom: fechado";
+      "Seg a sex: 06:00 – 11:00 e 14:00 – 23:00 · Sáb: 14:00 – 17:00 · Dom: fechado";
 
     $("#footerLegal").textContent = r.legal;
     $("#footerAno").textContent = new Date().getFullYear();
