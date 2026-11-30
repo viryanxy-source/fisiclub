@@ -10,7 +10,10 @@
 #
 # O token precisa ter, no repositório viryanxy-source/fisiclub:
 #   - Contents: write      (enviar os commits)
-#   - Administration: write (ativar o GitHub Pages)
+#   - Pages: write        (ativar o GitHub Pages)
+#
+# Atenção: em tokens fine-grained, "Pages" é uma permissão separada de
+# "Administration". Sem ela a API responde 403 mesmo com Administration:write.
 #
 # Para criar o token:
 #   GitHub → Settings → Developer settings → Personal access tokens
@@ -47,6 +50,7 @@ else
   echo "    Falhou:"
   echo "${RESP}" | python3 -c "import sys,json;d=json.load(sys.stdin);print('   ',d.get('status'),'-',d.get('message'))" || echo "${RESP}"
   echo
-  echo "Se a mensagem for 'Administration: write' ausente, ative manualmente:"
+  echo "Se a mensagem for 'Resource not accessible by personal access token',"
+  echo "falta a permissão 'Pages: write' no token. Alternativa sem token:"
   echo "  Settings -> Pages -> Source: Deploy from a branch -> main / (root) -> Save"
 fi
